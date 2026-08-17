@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "muse-ab-testing-end-to-end"
+version = "1.0.0"
+description = "Reproducible end-to-end A/B testing for the Muse synthetic KPI dataset"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "numpy>=2.0,<3",
+    "pandas>=2.2,<3",
+    "scipy>=1.14,<2",
+    "matplotlib>=3.9,<4",
+    "seaborn>=0.13,<1",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["ab_testing*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+ignore = ["N999"]
+

@@ -1,0 +1,11 @@
+variant_name,column,zero_share
+control_existing_card,impressions,0.0502
+treatment_larger_atc,impressions,0.0516
+control_existing_card,clicks,0.543
+treatment_larger_atc,clicks,0.5288
+control_existing_card,add_to_carts,0.8654
+treatment_larger_atc,add_to_carts,0.8484
+control_existing_card,purchases,0.9548
+treatment_larger_atc,purchases,0.9442
+control_existing_card,revenue,0.9548
+treatment_larger_atc,revenue,0.9442

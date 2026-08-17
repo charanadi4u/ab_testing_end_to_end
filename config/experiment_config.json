@@ -1,0 +1,29 @@
+{
+  "experiment_name": "product_card_larger_atc_button",
+  "business_decision": "Decide whether to launch the larger add-to-cart button on the product card.",
+  "control_variant": "control_existing_card",
+  "treatment_variant": "treatment_larger_atc",
+  "randomization_unit": "user",
+  "allocation": {
+    "control": 0.5,
+    "treatment": 0.5
+  },
+  "primary_kpi": "add_to_cart_rate",
+  "secondary_kpis": [
+    "revenue_per_user",
+    "orders_per_user",
+    "click_through_rate"
+  ],
+  "alpha": 0.05,
+  "power": 0.8,
+  "mde_absolute": 0.02,
+  "alternative": "two-sided",
+  "stopping_rule": "fixed_horizon",
+  "srm_alpha": 0.001,
+  "minimum_duration_days": 14,
+  "duration_round_to_full_weeks": true,
+  "outcome_window_days": 7,
+  "assignment_salt": "muse-product-card-v1",
+  "bootstrap_iterations": 3000,
+  "random_seed": 20260817
+}

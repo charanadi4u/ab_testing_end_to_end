@@ -1,0 +1,213 @@
+{
+  "protocol": {
+    "experiment_name": "product_card_larger_atc_button",
+    "business_decision": "Decide whether to launch the larger add-to-cart button on the product card.",
+    "control": "control_existing_card",
+    "treatment": "treatment_larger_atc",
+    "randomization_unit": "user",
+    "primary_kpi": "add_to_cart_rate",
+    "secondary_kpis": [
+      "revenue_per_user",
+      "orders_per_user",
+      "click_through_rate"
+    ],
+    "alpha": 0.05,
+    "power": 0.8,
+    "mde_absolute": 0.02,
+    "alternative": "two-sided",
+    "stopping_rule": "fixed_horizon"
+  },
+  "data_audit": {
+    "rows": 10000,
+    "unique_subjects": 10000,
+    "duplicate_subjects": 0,
+    "missing_cells": 0,
+    "invalid_variant_rows": 0,
+    "invalid_binary_rows": 0,
+    "negative_count_rows": 0,
+    "impossible_funnel_rows": 0,
+    "revenue_without_purchase_rows": 0,
+    "cross_arm_subjects": 0,
+    "assignment_start": "2026-07-01",
+    "assignment_end": "2026-07-28",
+    "assignment_days": 28,
+    "passed": true
+  },
+  "sample_size": {
+    "baseline_rate": 0.1346,
+    "target_rate": 0.1546,
+    "mde_absolute": 0.02,
+    "alpha": 0.05,
+    "power": 0.8,
+    "alternative": "two-sided",
+    "raw_n_per_arm": 4852.99353343141,
+    "required_n_per_arm": 4853,
+    "required_total": 9706,
+    "attrition_rate": 0.0
+  },
+  "duration": {
+    "required_total": 9706,
+    "eligible_users_per_day": 357.14285714285717,
+    "raw_days": 28,
+    "minimum_duration_days": 14,
+    "rounded_experiment_days": 28,
+    "outcome_window_days": 7,
+    "total_calendar_days_until_mature": 35
+  },
+  "planning_limit": "Control rate and traffic are synthetic-file proxies; replace with pre-experiment production history.",
+  "srm": {
+    "test": "chi_square_goodness_of_fit",
+    "alpha": 0.001,
+    "chi_square": 0.0,
+    "p_value": 1.0,
+    "status": "no_mismatch_detected",
+    "observed_control": 5000,
+    "observed_treatment": 5000,
+    "expected_control": 5000.0,
+    "expected_treatment": 5000.0
+  },
+  "aa_test": {
+    "source_population": "original_control_only",
+    "n_a": 2489,
+    "n_b": 2511,
+    "rate_a": 0.1329851345922057,
+    "rate_b": 0.13620071684587814,
+    "absolute_difference": 0.0032155822536724388,
+    "p_value": 0.7390560102397258,
+    "alpha": 0.05,
+    "status": "no_difference_detected",
+    "interpretation": "An A/A pass checks the pipeline but does not prove perfect randomization."
+  },
+  "pretreatment_balance_max_abs_smd": 0.04359681575395125,
+  "adjustment_suitability": [
+    {
+      "method": "CUPED",
+      "applicable": false,
+      "reason": "No genuine pre-period outcome is present. Post-assignment impressions/clicks/ATCs must not be used.",
+      "required_columns": [
+        "pre_period_atc_rate",
+        "pre_period_orders",
+        "pre_period_revenue"
+      ]
+    },
+    {
+      "method": "Difference-in-Differences",
+      "applicable": false,
+      "reason": "The file has one post-assignment row per user, not repeated pre/post outcomes; parallel trends cannot be assessed.",
+      "required_columns": [
+        "subject_key",
+        "variant_name",
+        "period",
+        "outcome"
+      ]
+    }
+  ],
+  "results": [
+    {
+      "test": "two_proportion_z_test_with_newcombe_ci",
+      "n_control": 5000,
+      "n_treatment": 5000,
+      "control_value": 0.1346,
+      "treatment_value": 0.1516,
+      "absolute_effect": 0.017000000000000015,
+      "relative_lift": 0.1263001485884102,
+      "ci_low": 0.0032721197059176164,
+      "ci_high": 0.030728588536583414,
+      "p_value": 0.015209191595867665,
+      "metric": "add_to_cart_rate",
+      "metric_type": "binary",
+      "is_primary": true,
+      "alpha": 0.05,
+      "raw_significant": true,
+      "adjusted_p_value": 0.015209191595867665,
+      "significant_after_holm": true,
+      "welch_statistic": NaN,
+      "bootstrap_iterations": NaN,
+      "standard_error": NaN
+    },
+    {
+      "test": "welch_t_test_with_user_bootstrap_ci",
+      "n_control": 5000,
+      "n_treatment": 5000,
+      "control_value": 3.319154,
+      "treatment_value": 4.094112,
+      "absolute_effect": 0.7749579999999998,
+      "relative_lift": 0.23348057968988475,
+      "ci_low": 0.04665269999999958,
+      "ci_high": 1.498846,
+      "p_value": 0.03632309166583166,
+      "metric": "revenue_per_user",
+      "metric_type": "mean",
+      "is_primary": false,
+      "alpha": 0.05,
+      "raw_significant": true,
+      "adjusted_p_value": 0.07264618333166332,
+      "significant_after_holm": false,
+      "welch_statistic": 2.0935769564846325,
+      "bootstrap_iterations": 3000.0,
+      "standard_error": NaN
+    },
+    {
+      "test": "welch_t_test_with_user_bootstrap_ci",
+      "n_control": 5000,
+      "n_treatment": 5000,
+      "control_value": 0.0474,
+      "treatment_value": 0.0584,
+      "absolute_effect": 0.011000000000000003,
+      "relative_lift": 0.2320675105485233,
+      "ci_low": 0.0013999999999999985,
+      "ci_high": 0.020200000000000003,
+      "p_value": 0.01978429425024288,
+      "metric": "orders_per_user",
+      "metric_type": "mean",
+      "is_primary": false,
+      "alpha": 0.05,
+      "raw_significant": true,
+      "adjusted_p_value": 0.05935288275072864,
+      "significant_after_holm": false,
+      "welch_statistic": 2.330791460633373,
+      "bootstrap_iterations": 3000.0,
+      "standard_error": NaN
+    },
+    {
+      "test": "user_clustered_delta_method",
+      "n_control": 5000,
+      "n_treatment": 5000,
+      "control_value": 0.11303647588654597,
+      "treatment_value": 0.11301757521596663,
+      "absolute_effect": -1.8900670579344303e-05,
+      "relative_lift": -0.0001672085973231755,
+      "ci_low": -0.004879117784629832,
+      "ci_high": 0.0048413164434711435,
+      "p_value": 0.9939185731120759,
+      "metric": "click_through_rate",
+      "metric_type": "ratio",
+      "is_primary": false,
+      "alpha": 0.05,
+      "raw_significant": false,
+      "adjusted_p_value": 0.9939185731120759,
+      "significant_after_holm": false,
+      "welch_statistic": NaN,
+      "bootstrap_iterations": NaN,
+      "standard_error": 0.0024797481751640646
+    }
+  ],
+  "decision": {
+    "decision": "do_not_launch_on_current_rule",
+    "reason": "Primary KPI is statistically positive but the observed effect is smaller than the prespecified MDE.",
+    "statistically_positive": true,
+    "meets_mde": false,
+    "observed_effect": 0.017000000000000015,
+    "mde_absolute": 0.02,
+    "ci_low": 0.0032721197059176164,
+    "ci_high": 0.030728588536583414
+  },
+  "charts": [
+    "C:\\Users\\mural\\ab_testing_end_to_end\\outputs\\charts\\01_assignment_counts.png",
+    "C:\\Users\\mural\\ab_testing_end_to_end\\outputs\\charts\\02_daily_atc_rate.png",
+    "C:\\Users\\mural\\ab_testing_end_to_end\\outputs\\charts\\03_revenue_distribution.png",
+    "C:\\Users\\mural\\ab_testing_end_to_end\\outputs\\charts\\04_funnel_totals.png",
+    "C:\\Users\\mural\\ab_testing_end_to_end\\outputs\\charts\\05_effects_with_confidence_intervals.png",
+    "C:\\Users\\mural\\ab_testing_end_to_end\\outputs\\charts\\06_pretreatment_balance.png"
+  ]
+}
